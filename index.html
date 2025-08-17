@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoAI Tracker - Yapay Zeka Destekli Kripto Para Takibi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-robot"></i>
+                <h1>CryptoAI Tracker</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#analysis" class="nav-link">AI Analiz</a>
+                <a href="#portfolio" class="nav-link">Portföy</a>
+                <a href="#trending" class="nav-link">Trend</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Kripto Para Dashboard</h2>
+                    <p>Gerçek zamanlı kripto para fiyatları ve piyasa verileri</p>
+                </div>
+
+                <!-- Global Market Stats -->
+                <div class="market-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="global-market-cap">Yükleniyor...</h3>
+                            <p>Toplam Piyasa Değeri</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="global-volume">Yükleniyor...</h3>
+                            <p>24 Saatlik Hacim</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="btc-dominance">Yükleniyor...</h3>
+                            <p>Bitcoin Dominansı</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coin Search -->
+                <div class="search-section">
+                    <div class="search-container">
+                        <input type="text" id="coin-search" placeholder="Kripto para ara (örn: bitcoin, ethereum)">
+                        <button id="search-btn" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selected Coin Display -->
+                <div id="coin-display" class="coin-display" style="display: none;">
+                    <div class="coin-header">
+                        <div class="coin-info">
+                            <h3 id="coin-name">Bitcoin</h3>
+                            <span id="coin-symbol">BTC</span>
+                        </div>
+                        <div class="coin-price">
+                            <span id="coin-current-price">$0</span>
+                            <span id="coin-change" class="change">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="coin-details">
+                        <div class="detail-item">
+                            <span>24s Hacim:</span>
+                            <span id="coin-volume">$0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Piyasa Değeri:</span>
+                            <span id="coin-market-cap">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="price-chart"></canvas>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="analyze-btn" class="btn btn-ai">
+                            <i class="fas fa-brain"></i>
+                            AI Analiz Yap
+                        </button>
+                        <button id="add-portfolio-btn" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Portföye Ekle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Analysis Section -->
+        <section id="analysis" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>AI Destekli Analiz</h2>
+                    <p>Yapay zeka ile kripto para analizi ve önerileri</p>
+                </div>
+
+                <div class="analysis-controls">
+                    <div class="control-group">
+                        <label for="time-frame">Zaman Dilimi:</label>
+                        <select id="time-frame">
+                            <option value="1m">1 Dakika</option>
+                            <option value="5m">5 Dakika</option>
+                            <option value="15m">15 Dakika</option>
+                            <option value="1h" selected>1 Saat</option>
+                            <option value="4h">4 Saat</option>
+                            <option value="1d">1 Gün</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="analysis-type">Analiz Türü:</label>
+                        <select id="analysis-type">
+                            <option value="general" selected>Genel Analiz</option>
+                            <option value="technical">Teknik Analiz</option>
+                            <option value="sentiment">Duygu Analizi</option>
+                            <option value="risk">Risk Analizi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="analysis-result" class="analysis-result" style="display: none;">
+                    <div class="analysis-header">
+                        <h3>Analiz Sonucu</h3>
+                        <span id="analysis-timestamp"></span>
+                    </div>
+                    <div id="analysis-content" class="analysis-content">
+                        <!-- AI analiz sonucu buraya gelecek -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Portföy Yönetimi</h2>
+                    <p>Kripto para portföyünüzü takip edin ve analiz ettirin</p>
+                </div>
+
+                <div class="portfolio-controls">
+                    <button id="add-coin-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Coin Ekle
+                    </button>
+                    <button id="analyze-portfolio-btn" class="btn btn-ai">
+                        <i class="fas fa-brain"></i>
+                        Portföy Analizi
+                    </button>
+                </div>
+
+                <div id="portfolio-list" class="portfolio-list">
+                    <div class="empty-portfolio">
+                        <i class="fas fa-wallet"></i>
+                        <p>Henüz portföyünüzde coin bulunmuyor</p>
+                        <p>Yukarıdaki "Coin Ekle" butonunu kullanarak başlayın</p>
+                    </div>
+                </div>
+
+                <div id="portfolio-analysis" class="portfolio-analysis" style="display: none;">
+                    <h3>Portföy Analizi</h3>
+                    <div id="portfolio-analysis-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section id="trending" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Trend Olan Coinler</h2>
+                    <p>Şu anda popüler olan kripto paralar</p>
+                </div>
+
+                <div id="trending-list" class="trending-list">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Trend veriler yükleniyor...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Coin Modal -->
+    <div id="add-coin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Portföye Coin Ekle</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-coin-id">Coin ID:</label>
+                    <input type="text" id="modal-coin-id" placeholder="örn: bitcoin">
+                </div>
+                <div class="form-group">
+                    <label for="modal-coin-amount">Miktar:</label>
+                    <input type="number" id="modal-coin-amount" step="0.00000001" placeholder="0.00000000">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-cancel" class="btn btn-secondary">İptal</button>
+                <button id="modal-add" class="btn btn-primary">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>İşlem yapılıyor...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
